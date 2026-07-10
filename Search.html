@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Steam Deals - Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom Scrollbar for the library feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171a21;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a475e;
+            border-radius: 2px;
+        }
+        .safe-pb {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#004d6c",
+                      "surface-variant": "#293646",
+                      "on-background": "#d6e3f9",
+                      "tertiary-container": "#9ec26e",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#293646",
+                      "on-primary-fixed": "#001e2d",
+                      "on-secondary-fixed-variant": "#3b4d00",
+                      "tertiary-fixed-dim": "#aed27d",
+                      "on-tertiary": "#203600",
+                      "surface-dim": "#061423",
+                      "on-primary-fixed-variant": "#004c6b",
+                      "surface-bright": "#2d3a4b",
+                      "on-secondary-container": "#3f5200",
+                      "secondary-container": "#9fcb00",
+                      "secondary-fixed": "#c5f33a",
+                      "secondary": "#bae72e",
+                      "on-tertiary-fixed": "#112000",
+                      "surface-tint": "#82cfff",
+                      "surface": "#061423",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#324f06",
+                      "tertiary-fixed": "#c9ef96",
+                      "primary-fixed-dim": "#82cfff",
+                      "error-container": "#93000a",
+                      "surface-container-high": "#1e2b3b",
+                      "on-error": "#690005",
+                      "tertiary": "#b9de87",
+                      "on-primary": "#00344b",
+                      "secondary-fixed-dim": "#aad616",
+                      "inverse-surface": "#d6e3f9",
+                      "primary-fixed": "#c6e7ff",
+                      "primary-container": "#66c0f4",
+                      "outline": "#89929a",
+                      "on-tertiary-container": "#335007",
+                      "outline-variant": "#3f484f",
+                      "on-secondary": "#283500",
+                      "on-surface-variant": "#bfc8d0",
+                      "background": "#061423",
+                      "primary": "#a1d9ff",
+                      "surface-container-lowest": "#020f1e",
+                      "surface-container-low": "#0f1c2c",
+                      "inverse-primary": "#00658d",
+                      "inverse-on-surface": "#243142",
+                      "surface-container": "#132030",
+                      "on-surface": "#d6e3f9",
+                      "on-secondary-fixed": "#161f00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "4px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "gutter": "12px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "price-display": ["JetBrains Mono"],
+                      "label-caps": ["Inter"],
+                      "discount-tag": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "price-display": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "discount-tag": ["14px", {"lineHeight": "18px", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low border-b border-white/5 docked full-width top-0 fixed z-50 flex justify-between items-center w-full px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-surface-variant/50 p-2 transition-all active:opacity-80">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-lg font-headline-lg font-black text-primary tracking-tighter">Steam Deals</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-primary hover:bg-surface-variant/50 p-2 transition-all active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-margin-mobile min-h-screen">
+<!-- Search Input Bar -->
+<section class="mb-6">
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-4 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input id="search-input" class="w-full bg-[#171a21] border border-[#2a475e] rounded-lg py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search for games..." type="text" value=""/>
+<button id="clear-search" class="absolute right-4 text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+</div>
+<!-- Quick Filter Chips -->
+<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-2">
+<button class="genre-chip bg-surface-container-highest text-on-surface px-4 py-1.5 rounded-full text-label-caps font-label-caps whitespace-nowrap border border-white/5" data-genre="ALL">ALL</button>
+<button class="genre-chip bg-surface-container-highest text-on-surface px-4 py-1.5 rounded-full text-label-caps font-label-caps whitespace-nowrap border border-white/5" data-genre="RPG">RPG</button>
+<button class="genre-chip bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-label-caps font-label-caps whitespace-nowrap" data-genre="Action">ACTION</button>
+<button class="genre-chip bg-surface-container-highest text-on-surface px-4 py-1.5 rounded-full text-label-caps font-label-caps whitespace-nowrap border border-white/5" data-genre="Indie">INDIE</button>
+</div>
+</section>
+<!-- Search Results List -->
+<section id="search-results" class="space-y-gutter"></section>
+<!-- Pagination / Load More Simulation -->
+<div class="py-8 flex justify-center">
+<button class="flex items-center gap-2 border border-[#66c0f4] text-[#66c0f4] px-6 py-2.5 rounded hover:bg-primary-container/10 transition-colors font-bold">
+                LOAD MORE RESULTS
+                <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-sm bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5 shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-95 duration-150" href="your.html">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-caps font-label-caps mt-1">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-95 duration-150" href="wish.html">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-label-caps font-label-caps mt-1">Wishlist</span>
+</a>
+<!-- ACTIVE TAB: Search -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all active:scale-95 duration-150" href="Search.html">
+<span class="material-symbols-outlined filled-icon">search</span>
+<span class="text-label-caps font-label-caps mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-95 duration-150" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        const WISHLIST_STORAGE_KEY = 'steam-wishlist-items';
+        const fallbackGames = [
+            { dealID: 'deal_001', title: 'Hades II', normalPrice: '29.99', salePrice: '14.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/1145360/header_586x192.jpg' },
+            { dealID: 'deal_002', title: 'Cyberpunk 2077', normalPrice: '59.99', salePrice: '23.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/1091500/header_586x192.jpg' },
+            { dealID: 'deal_003', title: 'Stardew Valley', normalPrice: '14.99', salePrice: '8.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/413150/header_586x192.jpg' },
+            { dealID: 'deal_004', title: 'Elden Ring', normalPrice: '59.99', salePrice: '41.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/1245620/header_586x192.jpg' },
+            { dealID: 'deal_005', title: 'Darkest Dungeon', normalPrice: '24.99', salePrice: '4.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/262060/header_586x192.jpg' },
+            { dealID: 'deal_006', title: 'Red Dead Redemption 2', normalPrice: '59.99', salePrice: '19.79', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/1174180/header_586x192.jpg' },
+            { dealID: 'deal_007', title: 'Slay the Spire', normalPrice: '24.99', salePrice: '7.49', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/646570/header_586x192.jpg' },
+            { dealID: 'deal_008', title: 'Baldur\'s Gate 3', normalPrice: '59.99', salePrice: '47.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/1086940/header_586x192.jpg' },
+            { dealID: 'deal_009', title: 'EA SPORTS FC 24', normalPrice: '69.99', salePrice: '13.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/2195250/header_586x192.jpg' },
+            { dealID: 'deal_010', title: 'Terraria', normalPrice: '9.99', salePrice: '4.99', thumb: 'https://shared.fastly.steamstatic.com/store_images/subs/105600/header_586x192.jpg' }
+        ];
+
+        function getWishlist() {
+            try {
+                const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function toggleWishlist(dealId) {
+            const wishlist = getWishlist();
+            const nextWishlist = wishlist.includes(dealId)
+                ? wishlist.filter((id) => id !== dealId)
+                : [...wishlist, dealId];
+            localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(nextWishlist));
+            window.dispatchEvent(new Event('wishlist:updated'));
+            renderSearchResults();
+        }
+
+        function getGenre(title) {
+            const text = title.toLowerCase();
+            if (/(rpg|판타지|로그라이크|턴제|드래곤|엘든|시네마틱)/.test(text)) return 'RPG';
+            if (/(액션|오픈월드|스포츠|전투|레이싱|슈팅)/.test(text)) return 'Action';
+            if (/(인디|힐링|시뮬레이션|덱빌딩|샌드박스|어드벤처)/.test(text)) return 'Indie';
+            return 'Adventure';
+        }
+
+        function getFilteredGames() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const selectedGenre = document.querySelector('.genre-chip.bg-primary-container')?.dataset.genre || 'Action';
+            const games = fallbackGames;
+
+            return games.filter((game) => {
+                const matchesGenre = selectedGenre === 'ALL' || getGenre(game.title) === selectedGenre;
+                if (!query) return matchesGenre;
+
+                const title = game.title.toLowerCase();
+                const tokens = query.split(/\s+/).filter(Boolean);
+                const matchesQuery = tokens.every((token) => title.includes(token));
+                return matchesGenre && matchesQuery;
+            }).slice(0, 8);
+        }
+
+        function renderSearchResults() {
+            const container = document.getElementById('search-results');
+            const games = getFilteredGames();
+            const wishlist = getWishlist();
+
+            if (!games.length) {
+                container.innerHTML = `
+                    <div class="rounded-xl border border-white/5 bg-surface-container/70 p-6 text-center">
+                        <p class="text-body-lg font-headline-md text-on-surface">No results yet</p>
+                        <p class="text-on-surface-variant text-body-md mt-2">Try another keyword or switch the genre chip.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = games.map((game) => `
+                <div class="bg-[#1b2838] border border-white/5 rounded-lg flex overflow-hidden group hover:bg-surface-container transition-colors">
+                    <div class="relative w-28 h-20 shrink-0">
+                        <img class="w-full h-full object-cover" src="${game.thumb}" alt="${game.title}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"480\" viewBox=\"0 0 800 480\"><rect width=\"800\" height=\"480\" fill=\"#132030\"/><text x=\"80\" y=\"260\" fill=\"#d6e3f9\" font-family=\"Inter, Arial, sans-serif\" font-size=\"42\" font-weight=\"700\">${game.title}</text></svg>`)}';">
+                        <div class="absolute top-0 left-0 bg-[#a3cf06] text-[#171a21] font-discount-tag text-discount-tag px-1.5 py-0.5">-${Math.round(((parseFloat(game.normalPrice) - parseFloat(game.salePrice)) / parseFloat(game.normalPrice)) * 100)}%</div>
+                    </div>
+                    <div class="flex flex-col justify-between p-3 flex-1">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="text-body-lg font-headline-md text-on-surface line-clamp-1">${game.title}</h3>
+                            <button class="transition-colors ${wishlist.includes(game.dealID) ? 'text-primary' : 'text-outline'}" data-deal-id="${game.dealID}">
+                                <span class="material-symbols-outlined text-[20px]">${wishlist.includes(game.dealID) ? 'favorite' : 'favorite_border'}</span>
+                            </button>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <div class="flex flex-col">
+                                <span class="text-outline line-through text-[12px]">$${game.normalPrice}</span>
+                                <span class="text-primary-container font-price-display text-price-display">$${game.salePrice}</span>
+                            </div>
+                            <span class="bg-surface-variant/50 text-on-surface-variant text-label-caps font-label-caps px-2 py-0.5 rounded border border-white/5">${getGenre(game.title)}</span>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        document.getElementById('search-input').addEventListener('input', renderSearchResults);
+        document.getElementById('clear-search').addEventListener('click', () => {
+            document.getElementById('search-input').value = '';
+            renderSearchResults();
+        });
+
+        document.querySelectorAll('.genre-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.genre-chip').forEach((item) => {
+                    item.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    item.classList.add('bg-surface-container-highest', 'text-on-surface');
+                    item.classList.remove('text-on-primary-container');
+                });
+                chip.classList.remove('bg-surface-container-highest', 'text-on-surface');
+                chip.classList.add('bg-primary-container', 'text-on-primary-container');
+                renderSearchResults();
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            const toggleButton = event.target.closest('[data-deal-id]');
+            if (!toggleButton) return;
+            event.preventDefault();
+            toggleWishlist(toggleButton.dataset.dealId);
+        });
+
+        renderSearchResults();
+    </script>
+</body></html>

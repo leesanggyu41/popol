@@ -1,0 +1,92 @@
+[
+  {
+    "dealID": "deal_001",
+    "steamAppID": "1145360",
+    "title": "Hades II (액션 로그라이크)",
+    "normalPrice": "29.99",
+    "salePrice": "14.99",
+    "savings": "50.012",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/1145360/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_002",
+    "steamAppID": "1091500",
+    "title": "Cyberpunk 2077 (오픈월드 액션 RPG)",
+    "normalPrice": "59.99",
+    "salePrice": "23.99",
+    "savings": "60.010",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/1091500/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_003",
+    "steamAppID": "413150",
+    "title": "Stardew Valley (힐링 인디 시뮬레이션)",
+    "normalPrice": "14.99",
+    "salePrice": "8.99",
+    "savings": "40.026",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/413150/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_004",
+    "steamAppID": "1245620",
+    "title": "Elden Ring (다크 판타지 RPG)",
+    "normalPrice": "59.99",
+    "salePrice": "41.99",
+    "savings": "30.005",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/1245620/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_005",
+    "steamAppID": "262060",
+    "title": "Darkest Dungeon (인디 턴제 RPG)",
+    "normalPrice": "24.99",
+    "salePrice": "4.99",
+    "savings": "80.032",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/262060/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_006",
+    "steamAppID": "1174180",
+    "title": "Red Dead Redemption 2 (오픈월드 액션)",
+    "normalPrice": "59.99",
+    "salePrice": "19.79",
+    "savings": "67.011",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/1174180/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_007",
+    "steamAppID": "646570",
+    "title": "Slay the Spire (인디 덱빌딩)",
+    "normalPrice": "24.99",
+    "salePrice": "7.49",
+    "savings": "70.028",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/646570/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_008",
+    "steamAppID": "1086940",
+    "title": "Baldur's Gate 3 (시네마틱 RPG)",
+    "normalPrice": "59.99",
+    "salePrice": "47.99",
+    "savings": "20.003",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/1086940/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_009",
+    "steamAppID": "2195250",
+    "title": "EA SPORTS FC 24 (스포츠 액션)",
+    "normalPrice": "69.99",
+    "salePrice": "13.99",
+    "savings": "80.011",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/2195250/header_586x192.jpg"
+  },
+  {
+    "dealID": "deal_010",
+    "steamAppID": "105600",
+    "title": "Terraria (샌드박스 인디 어드벤처)",
+    "normalPrice": "9.99",
+    "salePrice": "4.99",
+    "savings": "50.050",
+    "thumb": "https://shared.fastly.steamstatic.com/store_images/subs/105600/header_586x192.jpg"
+  }
+]

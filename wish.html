@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Steam Deals - Wishlist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#004d6c",
+                    "surface-variant": "#293646",
+                    "on-background": "#d6e3f9",
+                    "tertiary-container": "#9ec26e",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#293646",
+                    "on-primary-fixed": "#001e2d",
+                    "on-secondary-fixed-variant": "#3b4d00",
+                    "tertiary-fixed-dim": "#aed27d",
+                    "on-tertiary": "#203600",
+                    "surface-dim": "#061423",
+                    "on-primary-fixed-variant": "#004c6b",
+                    "surface-bright": "#2d3a4b",
+                    "on-secondary-container": "#3f5200",
+                    "secondary-container": "#9fcb00",
+                    "secondary-fixed": "#c5f33a",
+                    "secondary": "#bae72e",
+                    "on-tertiary-fixed": "#112000",
+                    "surface-tint": "#82cfff",
+                    "surface": "#061423",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#324f06",
+                    "tertiary-fixed": "#c9ef96",
+                    "primary-fixed-dim": "#82cfff",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#1e2b3b",
+                    "on-error": "#690005",
+                    "tertiary": "#b9de87",
+                    "on-primary": "#00344b",
+                    "secondary-fixed-dim": "#aad616",
+                    "inverse-surface": "#d6e3f9",
+                    "primary-fixed": "#c6e7ff",
+                    "primary-container": "#66c0f4",
+                    "outline": "#89929a",
+                    "on-tertiary-container": "#335007",
+                    "outline-variant": "#3f484f",
+                    "on-secondary": "#283500",
+                    "on-surface-variant": "#bfc8d0",
+                    "background": "#061423",
+                    "primary": "#a1d9ff",
+                    "surface-container-lowest": "#020f1e",
+                    "surface-container-low": "#0f1c2c",
+                    "inverse-primary": "#00658d",
+                    "inverse-on-surface": "#243142",
+                    "surface-container": "#132030",
+                    "on-surface": "#d6e3f9",
+                    "on-secondary-fixed": "#161f00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "12px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "price-display": ["JetBrains Mono"],
+                    "label-caps": ["Inter"],
+                    "discount-tag": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "price-display": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "discount-tag": ["14px", {"lineHeight": "18px", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #061423;
+            color: #d6e3f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for list density */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #061423;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a475e;
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-white/5 h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary hover:bg-surface-variant/50 p-2 rounded-full transition-opacity active:opacity-80">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-lg font-headline-lg font-black text-primary tracking-tighter">Steam Deals</h1>
+</div>
+<button class="text-primary dark:text-primary hover:bg-surface-variant/50 p-2 rounded-full transition-opacity active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-margin-mobile max-w-md mx-auto">
+<!-- Wishlist Header -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background">Your Wishlist</h2>
+<p class="text-on-surface-variant text-label-caps font-label-caps mt-1">4 ITEMS ON SALE</p>
+</div>
+<button class="text-primary font-label-caps text-label-caps flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                PRICE
+            </button>
+</div>
+<!-- Wishlist Grid/List -->
+<div class="space-y-gutter" id="wishlist-container">
+<!-- Game Card 1 -->
+<div class="bg-[#1b2838] border border-white/5 rounded-lg overflow-hidden flex h-[120px] transition-transform active:scale-[0.98]">
+<div class="relative w-32 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Cinematic concept art of a high-fantasy medieval city built into a giant tree, glowing with magical blue luminescence. The art style is hyper-detailed digital painting with deep blues and vibrant greens. Atmospheric lighting creates a sense of wonder and epic scale, typical of modern high-budget RPGs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm5esNUSNygbmx6H4Xh1ZW-VP2n7oaHKqAJSODlXmrOC99t_frsC7S2ptaFDo4ybExng1F3HDn9w6E8KxD8wnvTvB_dsXU8q1vSR-0o_ihff-uru8yjLHhTUZhXTiJ5lCYnqFEB_YkUc05lbngFAHbm8L775Bp2BKvPC4ib6-yk9wGFLOzFuP_hrSpgAza4RAc-51gaSHFt-xVTNsQOgmZNpZZ6-szQY443vVhIGV41-U7C1F9I1t1D6O1FrRPicc0axEl4yQx_pRm"/>
+<div class="absolute top-0 left-0 bg-secondary text-on-secondary px-2 py-1 font-discount-tag text-discount-tag shadow-lg">
+                        -75%
+                    </div>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between overflow-hidden">
+<div>
+<h3 class="text-on-surface font-headline-md text-body-lg truncate">Elden Ring: Shadow of the Erdtree</h3>
+<div class="flex items-center gap-sm mt-1">
+<span class="bg-surface-variant/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant">PC ONLY</span>
+<span class="bg-surface-variant/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant">HISTORICAL LOW</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[#67707b] line-through text-[12px]">$39.99</span>
+<span class="text-primary font-price-display text-price-display">$9.99</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-md py-1.5 rounded-lg font-bold text-label-caps active:scale-95 transition-transform">
+                                BUY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Game Card 2 -->
+<div class="bg-[#1b2838] border border-white/5 rounded-lg overflow-hidden flex h-[120px] transition-transform active:scale-[0.98]">
+<div class="relative w-32 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up detailed portrait of a futuristic cyberpunk pilot wearing a matte black helmet with a glowing neon visor reflecting a rainy city street. The color palette is dominated by dark obsidian and electric cyan. The lighting is dramatic and cinematic, emphasizing technical textures and polished metal surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA223gNHSqsqn99Rmieuj7C_naNNg1Yqjv9YSdl-Xpa702RAHltKm2e06-GpGVjVZuy1salcwXTZL-aRGHK_VTpWiR2-mYca2k6VUPbreyIeKfiulmkt1M_c47UrcRUxF2DmpH86pHERuUOB90vZf-gGr5B5L0l9hGSuj4PLgAkyklVXP4kdI54RUvYAZbswtmkl0eUgy_V1UIrHanf7JV6rIzUxbSG9HzoL3_3HXBAS3xce_JP7fnPl0KadlsW4zX8OkX7uPuqLBKZ"/>
+<div class="absolute top-0 left-0 bg-secondary text-on-secondary px-2 py-1 font-discount-tag text-discount-tag shadow-lg">
+                        -50%
+                    </div>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between overflow-hidden">
+<div>
+<h3 class="text-on-surface font-headline-md text-body-lg truncate">Cyberpunk 2077: Phantom Liberty</h3>
+<div class="flex items-center gap-sm mt-1">
+<span class="bg-surface-variant/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant">ULTRA HD</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[#67707b] line-through text-[12px]">$29.99</span>
+<span class="text-primary font-price-display text-price-display">$14.99</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-md py-1.5 rounded-lg font-bold text-label-caps active:scale-95 transition-transform">
+                                BUY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Game Card 3 -->
+<div class="bg-[#1b2838] border border-white/5 rounded-lg overflow-hidden flex h-[120px] transition-transform active:scale-[0.98]">
+<div class="relative w-32 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Top-down perspective of a sleek minimalist spaceship flying through a dense asteroid field made of crystalline purple rock. The background is a deep cosmic void with faint nebulae. The style is clean, vector-inspired with high contrast and sharp edges. Atmospheric glows illuminate the ship's engine exhaust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgoCe3bIs-jDN_y6TNmAS2s_Evyjiw8_NXLd5uitdBl3sEDxQYYGBszoDXkRHdHhVGr1uOX8zZwtc_zflzTbizN6Niyvmu0Z-SxLyfEP3uIM3NhKdzPb2iaHLcuW3izz5fk27BGeS65DDgnN99WHPj9LKKZ5QB17eR_wfAum3eCGRC6hHNen1saV0CXZwE6lzE0V6ymrm0lwe8t-fkGFe7TEMrwDEzhgXeCQJbvDWoxxOsNnYYz9o-UxLw5BJxwMGVn1LEIMRwkEAB"/>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between overflow-hidden">
+<div>
+<h3 class="text-on-surface font-headline-md text-body-lg truncate">Balatro</h3>
+<div class="flex items-center gap-sm mt-1">
+<span class="bg-surface-variant/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant">NEW RELEASE</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-on-surface font-price-display text-price-display">$14.99</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-md py-1.5 rounded-lg font-bold text-label-caps active:scale-95 transition-transform">
+                                BUY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Game Card 4 (Ending Soon) -->
+<div class="bg-[#1b2838] border border-white/5 rounded-lg overflow-hidden flex h-[120px] transition-transform active:scale-[0.98]">
+<div class="relative w-32 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized isometric view of a cozy laboratory filled with bubbling glass flasks, mechanical brass gears, and floating holographic charts. Warm, amber lighting contrasts with cool teal shadows. The aesthetic is steampunk meets modern science, with intricate details and a polished, professional finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzQEATyPz1eeEpCvj64XUDopFxmfFll4MsGm2-uCVKu8e336fuKF2bdHjEJCV8mBt38wmut9Z4GZIczn3qmA-zBCXEq40ouK_xJh5rSQwLpftINRCmE5N0ozRawNGGb4ntJrElQ_Tg87DTHOU6aY0ogJRxFrguKudOGjQgyLQthNZaEpFpBhj00g3yo7N8iXEbUH-weigup8Ojdu_HwHKcoz-jxHXTHNLfXEwQGK53YWV1ovL21mgwQEM1TQ2gktsd0yQlc3NAN2ua"/>
+<div class="absolute top-0 left-0 bg-error-container text-on-error-container px-2 py-1 font-discount-tag text-discount-tag shadow-lg">
+                        -90%
+                    </div>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between overflow-hidden">
+<div>
+<h3 class="text-on-surface font-headline-md text-body-lg truncate">Deep Rock Galactic</h3>
+<div class="flex items-center gap-sm mt-1">
+<span class="bg-error-container/20 border border-error-container/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-error">ENDING SOON</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[#67707b] line-through text-[12px]">$29.99</span>
+<span class="text-primary font-price-display text-price-display">$2.99</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-md py-1.5 rounded-lg font-bold text-label-caps active:scale-95 transition-transform">
+                                BUY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex flex-col items-center justify-center py-24 text-center" id="empty-state">
+<div class="w-24 h-24 bg-surface-variant/30 rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant">sentiment_dissatisfied</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-background">Your wishlist is empty</h3>
+<p class="text-on-surface-variant text-body-md mt-sm px-xl">Start exploring deals and heart your favorites to track them here!</p>
+<button class="mt-lg bg-primary-container text-on-primary-container px-xl py-lg rounded-lg font-bold text-body-lg active:scale-95 transition-transform">
+                Explore Deals
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-sm bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="your.html">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-caps font-label-caps">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-transform duration-150 active:scale-95" href="wish.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-label-caps font-label-caps">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="Search.html">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-caps font-label-caps">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        const WISHLIST_STORAGE_KEY = 'steam-wishlist-items';
+
+        function getWishlist() {
+            try {
+                const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveWishlist(items) {
+            localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(items));
+            window.dispatchEvent(new Event('wishlist:updated'));
+        }
+
+        function renderWishlist(deals) {
+            const container = document.getElementById('wishlist-container');
+            const emptyState = document.getElementById('empty-state');
+            const wishlistIds = getWishlist();
+
+            container.innerHTML = '';
+            if (wishlistIds.length === 0) {
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            const markup = deals.map((deal) => `
+                <div class="bg-[#1b2838] border border-white/5 rounded-lg overflow-hidden flex h-[120px] transition-transform active:scale-[0.98]">
+                    <div class="relative w-32 flex-shrink-0">
+                        <img class="w-full h-full object-cover" src="${deal.thumb}" alt="${deal.title}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"480\" viewBox=\"0 0 800 480\"><rect width=\"800\" height=\"480\" fill=\"#132030\"/><text x=\"80\" y=\"260\" fill=\"#d6e3f9\" font-family=\"Inter, Arial, sans-serif\" font-size=\"42\" font-weight=\"700\">${deal.title.replace(/\\s*\\([^)]*\\)/, '')}</text></svg>`)}';">
+                        <div class="absolute top-0 left-0 bg-secondary text-on-secondary px-2 py-1 font-discount-tag text-discount-tag shadow-lg">-${Math.round(((parseFloat(deal.normalPrice) - parseFloat(deal.salePrice)) / parseFloat(deal.normalPrice)) * 100)}%</div>
+                    </div>
+                    <div class="flex-1 p-md flex flex-col justify-between overflow-hidden">
+                        <div>
+                            <h3 class="text-on-surface font-headline-md text-body-lg truncate">${deal.title.replace(/\s*\([^)]*\)/, '')}</h3>
+                            <div class="flex items-center gap-sm mt-1">
+                                <span class="bg-surface-variant/50 px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant">ON SALE</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span class="text-[#67707b] line-through text-[12px]">$${deal.normalPrice}</span>
+                                <span class="text-primary font-price-display text-price-display">$${deal.salePrice}</span>
+                            </div>
+                            <div class="flex gap-sm">
+                                <button class="p-2 text-secondary transition-colors" data-remove-deal="${deal.dealID}">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                                <button class="bg-primary-container text-on-primary-container px-md py-1.5 rounded-lg font-bold text-label-caps active:scale-95 transition-transform">
+                                    BUY
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`).join('');
+
+            container.innerHTML = markup;
+        }
+
+        async function loadWishlistDeals() {
+            try {
+                const response = await fetch('./Data.Json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Data load failed');
+                const data = await response.json();
+                const wishlistIds = getWishlist();
+                const deals = Array.isArray(data) ? data.filter((deal) => wishlistIds.includes(deal.dealID)) : [];
+                renderWishlist(deals);
+            } catch (error) {
+                renderWishlist([]);
+            }
+        }
+
+        document.addEventListener('click', (event) => {
+            const removeButton = event.target.closest('[data-remove-deal]');
+            if (!removeButton) return;
+            event.preventDefault();
+
+            const dealId = removeButton.dataset.removeDeal;
+            const wishlist = getWishlist().filter((id) => id !== dealId);
+            saveWishlist(wishlist);
+            loadWishlistDeals();
+        });
+
+        window.addEventListener('wishlist:updated', loadWishlistDeals);
+        loadWishlistDeals();
+    </script>
+</body></html>
